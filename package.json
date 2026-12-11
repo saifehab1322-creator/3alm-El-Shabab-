@@ -1,0 +1,35 @@
+{
+  "name": "3alm-elshabab",
+  "version": "3.0.0",
+  "private": true,
+  "description": "منصة حجز ملاعب سوهاج: خادم Node.js بلا حزم + واجهة React. دفع Paymob أو InstaPay أو فودافون كاش. (Node.js 22+)",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm install --no-audit --no-fund && npm --prefix frontend install --include=dev --no-audit --no-fund && npm --prefix frontend run build",
+    "start": "node --no-warnings server/server.js",
+    "test": "node --no-warnings tests/api.test.js",
+    "test:payments": "node --no-warnings tests/payments.test.js",
+    "test:manual": "node --no-warnings tests/manual.test.js",
+    "test:trust": "node --no-warnings tests/trust.test.js",
+    "test:qr": "node --no-warnings tests/qr.test.js",
+    "test:all": "npm test && npm run test:payments && npm run test:manual && npm run test:trust && npm run test:qr && npm run test:email && npm run test:google && npm run test:admin && npm run test:admindelete && npm run test:pagination && npm run test:suggest && npm run test:notify && npm run test:chat && npm run test:layout && npm run test:pwa && npm run test:storage",
+    "test:email": "node --no-warnings tests/email.test.js",
+    "test:google": "node --no-warnings tests/google.test.js",
+    "test:admin": "node --no-warnings tests/adminemail.test.js",
+    "test:admindelete": "node --no-warnings tests/admindelete.test.js",
+    "test:pagination": "node --no-warnings tests/pagination.test.js",
+    "test:suggest": "node --no-warnings tests/suggest.test.js",
+    "test:notify": "node --no-warnings tests/notify.test.js",
+    "test:chat": "node --no-warnings tests/chat.test.js",
+    "test:layout": "node --no-warnings tests/layout.test.js",
+    "test:pwa": "node --no-warnings tests/pwa.test.js",
+    "import:old": "node --no-warnings scripts/import-sqlite.js",
+    "test:storage": "node --no-warnings tests/mysql-storage.js"
+  },
+  "dependencies": {
+    "mysql2": "^3.26.6",
+    "nodemailer": "^10.6.3"
+  }
+}
